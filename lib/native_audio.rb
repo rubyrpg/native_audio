@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative './audio'
+require 'audio'
 require_relative './dummy_audio'
 
 unless ENV['DUMMY_AUDIO_BACKEND'] == 'true'
