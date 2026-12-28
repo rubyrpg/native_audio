@@ -3,13 +3,18 @@
 require 'audio'
 require_relative './dummy_audio'
 
-unless ENV['DUMMY_AUDIO_BACKEND'] == 'true'
-  Audio.init
-end
-
 module NativeAudio
+  # The backend is selected once at load time. audio_driver is called for
+  # every audio operation, so don't re-read ENV on each call.
+  AUDIO_DRIVER = if ENV['DUMMY_AUDIO_BACKEND'] == 'true'
+    DummyAudio
+  else
+    Audio.init
+    Audio
+  end
+
   def self.audio_driver
-    ENV['DUMMY_AUDIO_BACKEND'] == 'true' ? DummyAudio : Audio
+    AUDIO_DRIVER
   end
 
   class Clip
